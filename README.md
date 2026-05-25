@@ -1,0 +1,1 @@
+# sistema-control-ingreso-qr-case-study
