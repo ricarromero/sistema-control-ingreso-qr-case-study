@@ -1,102 +1,55 @@
-# Sistema de Control de Ingreso y Egreso de Personal con QR
+# Control de ingreso y egreso de personal con QR
 
-Aplicación web para controlar la asistencia del personal mediante el escaneo de códigos QR dinámicos.
+Aplicación web para registrar entradas y salidas de personal mediante credenciales QR, con roles y bitácora de auditoría.
 
-El sistema permite registrar ingresos y egresos, gestionar colaboradores, consultar reportes y administrar credenciales desde un panel web.
+> **Estado:** proyecto propio de aprendizaje, sin uso en producción. Este repositorio presenta el proyecto; el código fuente es privado.
 
-> Este repositorio funciona como presentación pública del proyecto.  
-> El código fuente completo se mantiene en un repositorio privado por motivos de seguridad, configuración interna y protección del desarrollo.
+## El problema
 
-## 📌 Problema
+Los registros en papel se prestan a errores y duplicados, y no permiten saber con rapidez quién está dentro del lugar.
 
-Muchas empresas, instituciones u obras necesitan controlar la asistencia del personal de manera ordenada, rápida y segura.
+## La solución
 
-Los registros manuales pueden generar errores, duplicaciones, pérdida de información o falta de trazabilidad.
+Cada persona tiene un código QR único. Al escanearlo con la cámara, el sistema registra la entrada o la salida y actualiza la lista de personal presente.
 
-## 💡 Solución
+## Seguridad y trazabilidad
 
-El sistema permite controlar ingresos y egresos mediante códigos QR únicos para cada colaborador.
+- **Acceso por roles:** Administrador, Operador y Visualizador.
+- **Rutas protegidas:** el panel requiere iniciar sesión.
+- **Credenciales renovables:** se puede generar un QR nuevo para una persona.
+- **Control de duplicados:** evita registrar dos veces el mismo escaneo.
+- **Bitácora de auditoría:** deja constancia de los movimientos.
 
-Cada escaneo registra automáticamente la entrada o salida correspondiente, calcula horarios y centraliza la información en un panel administrativo.
+## Funcionalidades
 
-## 🚀 Funcionalidades principales
-
-- Login seguro
-- Control de acceso por roles
 - Gestión de colaboradores
-- Generación de códigos QR únicos
-- Regeneración de credenciales
-- Escaneo por cámara web
-- Registro automático de entrada y salida
-- Prevención de escaneos duplicados
-- Dashboard con métricas de asistencia
-- Vista de personal presente en tiempo real
-- Historial de movimientos
+- Personal presente en tiempo real
+- Historial de movimientos y carga manual
 - Reportes de asistencia, tardanzas y horas trabajadas
-- Exportación a CSV/PDF
-- Carga manual administrativa
-- Bitácora de auditoría
+- Exportación a CSV y PDF
 
-## 🛠️ Stack tecnológico
+## Tecnologías
 
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- API Routes de Next.js
-- Supabase
-- Recharts
-- html5-qrcode
-- qrcode
-- jsPDF
-- jsPDF-AutoTable
+| Área | Herramientas |
+|---|---|
+| Aplicación | Next.js, API Routes, React, TypeScript |
+| Interfaz | Tailwind CSS, Recharts |
+| Códigos QR | html5-qrcode, qrcode |
+| Reportes | jsPDF, jsPDF-AutoTable |
+| Datos | Almacenamiento local para pruebas, Supabase opcional |
 
-## 👥 Roles del sistema
+## Qué aprendí
 
-- Administrador
-- Operador
-- Visualizador
+- Generar, leer y renovar credenciales QR
+- Proteger rutas y manejar sesiones
+- Diseñar permisos y registros de auditoría
 
-Cada rol accede únicamente a las funciones necesarias para su tarea.
+## Próximos pasos
 
-## 🧱 Arquitectura general
-
-El sistema utiliza Next.js como framework principal, combinando frontend y backend dentro del mismo proyecto.
-
-Cuenta con:
-
-- Rutas privadas
-- Middleware de protección
-- API Routes para la lógica backend
-- Persistencia local para pruebas
-- Integración opcional con Supabase para producción
-- Panel administrativo responsive
-
-## 📸 Capturas
-
-Próximamente se agregarán capturas del sistema.
-
-## 📚 Aprendizajes
-
-Durante el desarrollo de este proyecto trabajé en:
-
-- Control de asistencia
-- Generación y lectura de códigos QR
-- Manejo de roles y permisos
-- Diseño de dashboards
-- Reportes y exportaciones
-- Seguridad básica de sesiones
-- Organización de un sistema web completo con Next.js
-
-## 🔒 Estado del código
-
-El código fuente completo se mantiene en un repositorio privado.
-
-Este repositorio público tiene como objetivo presentar el proyecto, su arquitectura, funcionalidades y alcance técnico.
-
-## 🔮 Mejoras futuras
-
-- Geolocalización al momento del escaneo
-- Reconocimiento facial como respaldo
-- Alertas automáticas por WhatsApp o Telegram
+- Geolocalización al escanear
+- Alertas automáticas
 - Módulo de licencias y vacaciones
+
+## Autor
+
+Desarrollo individual de Ricardo Romero · [GitHub](https://github.com/ricarromero) · [LinkedIn](https://linkedin.com/in/ricardo-octavio-romero-896860263)
